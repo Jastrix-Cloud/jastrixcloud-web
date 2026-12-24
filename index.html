@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jastrix Cloud | AI Platform Engineering & FinOps</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111622;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px; }
+    .logo span { color: var(--gold); }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 84px 0 64px; max-width: 780px; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.15); color: #60a5fa;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+    }
+    h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.15rem; color: var(--muted); margin-bottom: 32px; }
+    .cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary); color: #fff; padding: 14px 26px;
+      border-radius: 8px; text-decoration: none; font-weight: 600;
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); padding: 14px 26px;
+      border-radius: 8px; text-decoration: none; font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; margin: 40px 0 72px;
+    }
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 24px; border-radius: 12px;
+    }
+    .metric-num { font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+    .metric-label { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    h2 { font-size: 1.9rem; margin-bottom: 28px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px; margin-bottom: 80px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 28px; border-radius: 12px;
+    }
+    .card-tag {
+      font-size: 0.8rem; color: var(--gold); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .cta-box {
+      background: linear-gradient(145deg, #111622, #162036);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 48px 32px; text-align: center; margin-bottom: 80px;
+    }
+    .cta-box h2 { margin-bottom: 14px; }
+    .cta-box p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0;
+      color: var(--muted); font-size: 0.9rem; display: flex;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 640px) { h1 { font-size: 2.2rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">JASTRIX <span>CLOUD</span></div>
+      <div class="nav-links">
+        <a href="#services">Capabilities</a>
+        <a href="#results">Impact</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">Platform Engineering for the AI-Native Stack</div>
+      <h1>Secure AI Infrastructure &amp; Cloud Cost Governance.</h1>
+      <p>
+        Jastrix Cloud designs zero-trust Kubernetes sandboxes, enterprise MCP gateways, 
+        and automated AWS FinOps pipelines—so your engineers ship features instead of fighting infrastructure.
+      </p>
+      <div class="cta-group">
+        <a href="#audit" class="btn-primary">Request Free 48-Hour Cloud Audit</a>
+        <a href="https://github.com" target="_blank" class="btn-secondary">View Blueprint on GitHub</a>
+      </div>
+    </section>
+
+    <section id="results" class="metrics">
+      <div class="metric-card">
+        <div class="metric-num">30%</div>
+        <div class="metric-label">Average monthly AWS spend recovered via automated lifecycle auditing</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">91%</div>
+        <div class="metric-label">Faster CI/CD build pipelines (reduced from 4 hours to 20 minutes)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">60%</div>
+        <div class="metric-label">Reduction in manual incident triage with automated telemetry hooks</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Core Infrastructure Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">Zero-Trust Isolation</div>
+          <h3>Sandboxed Agent-Ops</h3>
+          <p>
+            Ephemeral microVM and gVisor runtimes paired with strict Kubernetes egress NetworkPolicies 
+            and Prometheus kill-switches to stop rogue AI agent loops.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Average 30% Savings</div>
+          <h3>AI FinOps &amp; Cost Control</h3>
+          <p>
+            Automated cleanup of unattached volumes, GPU spot-instance scheduling, and Redis 
+            prompt-caching layers to cut cloud and LLM token bills.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Enterprise Security</div>
+          <h3>MCP Server Orchestration</h3>
+          <p>
+            Containerized Model Context Protocol deployments behind authenticated API gateways 
+            so internal data connects safely to Claude and Cursor.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">4 Hours → 20 Minutes</div>
+          <h3>High-Velocity GitOps</h3>
+          <p>
+            Modular Terraform/OpenTofu IaC and containerized CI/CD workflows built to eliminate 
+            deployment bottlenecks and guarantee 99.9% uptime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="cta-box">
+      <h2>Stop forcing senior engineers to act as sysadmins.</h2>
+      <p>
+        Give our team read-only access to a staging environment for 48 hours. We will deliver 
+        a concrete roadmap detailing where your cloud is leaking budget or exposed to security risks.
+      </p>
+      <a href="mailto:engineering@jastrixcloud.com" class="btn-primary">Schedule Your Free 48-Hour Audit</a>
+    </section>
+
+    <footer>
+      <div>© 2026 Jastrix Cloud. All rights reserved.</div>
+      <div>engineering@jastrixcloud.com</div>
+    </footer>
+  </div>
+</body>
+</html>
