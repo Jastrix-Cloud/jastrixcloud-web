@@ -453,7 +453,7 @@
         reliability without hiring a $180K/yr DevOps team.
       </p>
       <div class="cta-row">
-        <a href="mailto:jastrixcloud@gmail.com!" class="btn-primary">Request Free 48-Hour Audit</a>
+        <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-primary">Request Free 48-Hour Audit</a>
         <button id="copyBtnHero" class="btn-secondary" onclick="copyEmail('copyBtnHero')">Copy: jastrixcloud@gmail.com</button>
         <a href="https://github.com" target="_blank" class="btn-secondary">GitHub Blueprint ↗</a>
       </div>
@@ -635,8 +635,7 @@ spec:
             <li>Zero obligation or contract</li>
           </ul>
           <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" class="btn-secondary">Start Free Audit</a>
-            <button class="mini-copy" onclick="copyTemplate('audit', this)">Copy email template instead</button>
+            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-secondary">Start Free Audit</a>
           </div>
         </div>
 
@@ -652,8 +651,7 @@ spec:
             <li>100% client-owned Terraform/OpenTofu IaC</li>
           </ul>
           <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" class="btn-primary">Book Implementation Sprint</a>
-            <button class="mini-copy" onclick="copyTemplate('sprint', this)">Copy email template instead</button>
+            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('sprint');" class="btn-primary">Book Implementation Sprint</a>
           </div>
         </div>
 
@@ -669,8 +667,7 @@ spec:
             <li>Month-to-month flexibility (cancel anytime)</li>
           </ul>
           <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" class="btn-secondary">Inquire About Retainer</a>
-            <button class="mini-copy" onclick="copyTemplate('retainer', this)">Copy email template instead</button>
+            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('retainer');" class="btn-secondary">Inquire About Retainer</a>
           </div>
         </div>
       </div>
@@ -709,7 +706,7 @@ spec:
         Reach out directly to schedule your free read-only infrastructure review.
       </p>
       <div class="cta-row">
-        <a href="mailto:jastrixcloud@gmail.com" class="btn-primary">Email jastrixcloud@gmail.com</a>
+        <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-primary">Email jastrixcloud@gmail.com</a>
         <button id="copyBtnBottom" class="btn-secondary" onclick="copyEmail('copyBtnBottom')">Copy Email Address</button>
       </div>
       <div class="inbox-note">Direct Inbox: <strong>jastrixcloud@gmail.com</strong> · Response within 12 hours</div>
@@ -877,6 +874,25 @@ Best,`
       const original = btn.textContent;
       btn.textContent = "Template + email copied ✓";
       setTimeout(() => { btn.textContent = original; }, 2500);
+    }
+
+    function openPredefinedEmail(type) {
+      const configs = {
+        audit: {
+          subject: "Request: Free 48-Hour Read-Only Cloud Audit",
+          body: "Hi Jastrix Cloud Team,\n\nWe'd like to schedule a Free 48-Hour Read-Only Cloud & Security Audit.\n\n- Company Name: \n- Cloud Provider & Stack (AWS, Kubernetes, etc.): \n- Approx. Monthly Cloud Spend: \n- Key Areas to Check (FinOps / Agent Sandboxes / MCP / CI-CD): \n\nBest,"
+        },
+        sprint: {
+          subject: "Booking Inquiry: Fixed-Scope Implementation Sprint",
+          body: "Hi Jastrix Cloud Team,\n\nWe're interested in booking a 1-to-2 week Fixed-Scope Implementation Sprint.\n\n- Company Name: \n- Target Deliverables (Agent Sandbox / AWS FinOps / MCP Gateway / Terraform IaC): \n- Desired Kickoff Timeline: \n- Best Time for a 15-Min Scope Call: \n\nBest,"
+        },
+        retainer: {
+          subject: "Inquiry: Fractional Platform Partner Retainer",
+          body: "Hi Jastrix Cloud Team,\n\nWe'd like to learn more about your Fractional Platform Partner monthly retainer.\n\n- Company Name: \n- Engineering Team Size: \n- Current Infrastructure & Ongoing Needs (FinOps, K8s, CI/CD, 24/7 Alerts): \n- Preferred Time for an Intro Call: \n\nBest,"
+        }
+      };
+      const cfg = configs[type] || configs.audit;
+      window.location.href = `mailto:jastrixcloud@gmail.com{encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(cfg.body)}`;
     }
 
     function toggleMobileMenu() {
