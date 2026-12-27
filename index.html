@@ -892,7 +892,7 @@ Best,`
         }
       };
       const cfg = configs[type] || configs.audit;
-      window.location.href = `mailto:jastrixcloud@gmail.com{encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(cfg.body)}`;
+      const q = String.fromCharCode(63); window.location.href = "mailto:jastrixcloud@gmail.com" + q + "subject=" + encodeURIComponent(cfg.subject) + "&body=" + encodeURIComponent(cfg.body);
     }
 
     function toggleMobileMenu() {
