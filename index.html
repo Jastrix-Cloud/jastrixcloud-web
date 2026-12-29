@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jastrix Cloud | AI Platform Engineering, Agent Security & AWS FinOps</title>
+  <title>Jastrix Cloud | AWS Platform Reliability, FinOps & AI Workload Isolation</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 112'%3E%3Cpolygon points='50,6 12,26 12,68 50,104 88,68 88,42 74,42 74,62 50,86 26,62 26,34 50,21 66,30 74,18' fill='%232563EB'/%3E%3Cpolygon points='74,18 88,26 88,36 74,36' fill='%23F59E0B'/%3E%3Cpolygon points='56,34 68,34 68,62 50,76 34,60 43,52 50,59 56,54' fill='%233B82F6'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -36,23 +36,23 @@
       position: relative;
     }
 
-    /* Animated Technical Grid + Ambient Glow Background */
+    /* Subtle Technical Grid + Ambient Glow */
     .bg-grid {
       position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
-      animation: gridDrift 28s linear infinite;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 18%, #000 35%, transparent 100%);
+      animation: gridDrift 32s linear infinite;
     }
     .bg-orb {
       position: fixed; width: 640px; height: 640px; border-radius: 50%;
-      top: -220px; left: 50%; transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 72%);
-      filter: blur(40px); z-index: -1; pointer-events: none;
-      animation: orbPulse 9s ease-in-out infinite alternate;
+      top: -230px; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(245, 158, 11, 0.05) 45%, transparent 72%);
+      filter: blur(42px); z-index: -1; pointer-events: none;
+      animation: orbPulse 10s ease-in-out infinite alternate;
     }
     @keyframes gridDrift {
       0% { transform: translateY(0); }
@@ -60,26 +60,23 @@
     }
     @keyframes orbPulse {
       0% { transform: translateX(-50%) scale(0.95); opacity: 0.75; }
-      100% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1.06); opacity: 1; }
     }
 
-    /* Scroll Reveal Motion */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(20px);
       transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
-    /* Sticky Glass Navbar */
+    /* Sticky Navbar */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 9, 14, 0.85);
+      background: rgba(7, 9, 14, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -124,10 +121,7 @@
     .mobile-menu a { color: var(--text); text-decoration: none; font-size: 0.98rem; font-weight: 500; }
 
     /* Hero */
-    .hero {
-      padding: 82px 0 60px;
-      text-align: center;
-    }
+    .hero { padding: 80px 0 58px; text-align: center; }
     .pill-badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px; border-radius: 999px;
@@ -141,14 +135,11 @@
       box-shadow: 0 0 10px var(--gold);
       animation: dotBlink 2s infinite;
     }
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .hero h1 {
-      font-size: clamp(2.15rem, 5vw, 3.9rem);
+      font-size: clamp(2.15rem, 4.8vw, 3.85rem);
       font-weight: 800; line-height: 1.12;
-      letter-spacing: -0.03em; max-width: 840px; margin: 0 auto 22px;
+      letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 22px;
     }
     .hero h1 span {
       background: linear-gradient(90deg, #60a5fa, #f59e0b);
@@ -156,7 +147,7 @@
     }
     .hero p {
       font-size: clamp(1rem, 2vw, 1.15rem); color: var(--muted);
-      max-width: 680px; margin: 0 auto 34px;
+      max-width: 690px; margin: 0 auto 34px;
     }
     .cta-row {
       display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
@@ -185,49 +176,77 @@
       border-color: var(--bright);
       transform: translateY(-2px);
     }
+    .hero-note {
+      margin-top: 16px; font-size: 0.85rem; color: var(--dim);
+    }
 
     /* Stack Compatibility Strip */
     .stack-strip {
-      margin-top: 52px; padding-top: 28px;
+      margin-top: 48px; padding-top: 26px;
       border-top: 1px solid rgba(30, 41, 59, 0.7);
     }
     .stack-label {
       font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--dim); margin-bottom: 16px; font-weight: 600;
+      color: var(--dim); margin-bottom: 14px; font-weight: 600;
     }
     .stack-logos {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
-      color: var(--muted); font-family: var(--mono); font-size: 0.84rem; font-weight: 600;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      color: var(--muted); font-family: var(--mono); font-size: 0.83rem; font-weight: 600;
     }
     .stack-logos span {
       padding: 6px 12px; border-radius: 6px;
       background: rgba(17, 24, 39, 0.7); border: 1px solid var(--border);
-      transition: border-color 0.2s, color 0.2s;
     }
-    .stack-logos span:hover { border-color: var(--bright); color: var(--text); }
 
-    /* Interactive Product Tour Window */
-    .tour-section { padding: 48px 0 84px; }
-    .section-header { max-width: 720px; margin-bottom: 36px; }
+    /* Outcomes / Offer Hierarchy (3 Focused Pillars) */
+    .outcomes-section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-header { max-width: 740px; margin-bottom: 36px; }
     .section-eyebrow {
       font-family: var(--mono); font-size: 0.8rem; color: var(--gold);
       text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
     }
     .section-header h2 {
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 750;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem); font-weight: 750;
       letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px;
     }
     .section-header p { color: var(--muted); font-size: 1.02rem; }
 
+    .outcome-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .outcome-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
+    }
+    .outcome-card:hover { transform: translateY(-4px); border-color: var(--border-bright); }
+    .outcome-card.lead { border-color: rgba(59, 130, 246, 0.45); }
+    .outcome-badge {
+      display: inline-block; font-family: var(--mono); font-size: 0.74rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 5px; margin-bottom: 14px; width: fit-content;
+    }
+    .badge-lead { background: rgba(37, 99, 235, 0.18); color: #60a5fa; }
+    .badge-core { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+    .badge-spec { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .outcome-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .outcome-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .outcome-bullets { list-style: none; border-top: 1px solid var(--border); padding-top: 14px; }
+    .outcome-bullets li { font-size: 0.88rem; color: #cbd5e1; padding: 4px 0; }
+    .outcome-bullets li::before { content: "→ "; color: var(--bright); font-weight: 700; }
+
+    /* Interactive Architecture Tour */
+    .tour-section { padding: 72px 0; border-top: 1px solid var(--border); }
     .tour-grid {
-      display: grid; grid-template-columns: 320px 1fr; gap: 24px;
+      display: grid; grid-template-columns: 330px 1fr; gap: 24px;
       align-items: stretch;
     }
     .tour-tabs { display: flex; flex-direction: column; gap: 10px; }
     .tour-tab {
       text-align: left; background: var(--bg-elevated);
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px 18px; cursor: pointer; color: var(--text);
+      padding: 15px 17px; cursor: pointer; color: var(--text);
       transition: all 0.18s;
     }
     .tour-tab:hover { border-color: var(--border-bright); transform: translateX(3px); }
@@ -237,17 +256,16 @@
       box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
     }
     .tour-step {
-      font-family: var(--mono); font-size: 0.75rem; color: var(--gold);
+      font-family: var(--mono); font-size: 0.74rem; color: var(--gold);
       font-weight: 700; margin-bottom: 4px;
     }
-    .tour-tab h3 { font-size: 1rem; margin-bottom: 4px; }
-    .tour-tab p { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .tour-tab h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .tour-tab p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
 
     .ide-window {
       background: #0b0f19; border: 1px solid var(--border-bright);
       border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-      min-width: 0;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); min-width: 0;
     }
     .ide-topbar {
       display: flex; justify-content: space-between; align-items: center;
@@ -262,7 +280,7 @@
       background: rgba(16, 185, 129, 0.12); padding: 3px 8px; border-radius: 4px;
     }
     .ide-body {
-      padding: 20px; font-family: var(--mono); font-size: 0.83rem;
+      padding: 20px; font-family: var(--mono); font-size: 0.82rem;
       line-height: 1.65; color: #e2e8f0; overflow-x: auto; flex: 1;
       transition: opacity 0.2s ease;
     }
@@ -270,11 +288,11 @@
       padding: 14px 20px; background: rgba(37, 99, 235, 0.08);
       border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; font-size: 0.85rem;
+      flex-wrap: wrap; gap: 10px; font-size: 0.84rem;
     }
     .ide-footer strong { color: var(--gold); }
 
-    /* Benchmarks */
+    /* Engineering Validation Targets (Honest Positioning) */
     .bench-section { padding: 72px 0; border-top: 1px solid var(--border); }
     .bench-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -284,46 +302,45 @@
       background: var(--bg-elevated); border: 1px solid var(--border);
       border-radius: 12px; padding: 26px; display: flex; flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
     }
-    .bench-card:hover { transform: translateY(-4px); border-color: var(--border-bright); }
     .bench-tag {
-      font-family: var(--mono); font-size: 0.76rem; color: #60a5fa;
+      font-family: var(--mono); font-size: 0.75rem; color: #60a5fa;
       margin-bottom: 10px; text-transform: uppercase;
     }
-    .bench-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-    .bench-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    .bench-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .bench-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
     .bench-compare {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
       padding-top: 16px; border-top: 1px solid var(--border);
     }
-    .bench-box {
-      background: var(--surface); padding: 12px; border-radius: 8px;
+    .bench-box { background: var(--surface); padding: 12px; border-radius: 8px; }
+    .bench-box span { display: block; font-size: 0.74rem; color: var(--dim); margin-bottom: 2px; }
+    .bench-box strong.good { color: var(--gold); font-size: 1.12rem; }
+    .bench-box strong.bad { color: var(--muted); font-size: 1rem; }
+    .disclaimer-note {
+      margin-top: 18px; font-size: 0.82rem; color: var(--dim);
     }
-    .bench-box span { display: block; font-size: 0.75rem; color: var(--dim); margin-bottom: 2px; }
-    .bench-box strong.good { color: var(--gold); font-size: 1.2rem; }
-    .bench-box strong.bad { color: var(--muted); font-size: 1.05rem; text-decoration: line-through; }
 
-    /* Capabilities & Enterprise Trust */
+    /* Security & Governance Principles */
     .cap-section { padding: 72px 0; border-top: 1px solid var(--border); }
     .trust-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 22px; background: var(--surface); border: 1px solid var(--border-bright);
       border-radius: 14px; padding: 30px;
     }
-    .trust-item h4 { font-size: 1.05rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .trust-item h4 { font-size: 1.04rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .trust-item h4::before { content: "■"; color: var(--bright); font-size: 0.8rem; }
     .trust-item p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Engagement & Pricing Tiers */
+    /* 4-Step Commercial Funnel */
     .pricing-section { padding: 72px 0; border-top: 1px solid var(--border); }
     .pricing-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
     }
     .price-card {
       background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: 14px; padding: 28px; display: flex; flex-direction: column;
+      border-radius: 14px; padding: 26px; display: flex; flex-direction: column;
       transition: transform 0.2s, border-color 0.2s;
     }
     .price-card:hover { transform: translateY(-4px); border-color: var(--border-bright); }
@@ -332,23 +349,16 @@
       border-color: var(--bright);
       box-shadow: 0 12px 32px rgba(37, 99, 235, 0.14);
     }
-    .price-tier { font-family: var(--mono); font-size: 0.8rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
-    .price-amount { font-size: 2rem; font-weight: 800; margin-bottom: 6px; }
-    .price-amount span { font-size: 0.92rem; font-weight: 500; color: var(--muted); }
-    .price-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
-    .price-list { list-style: none; margin-bottom: 26px; flex: 1; }
+    .price-tier { font-family: var(--mono); font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+    .price-amount { font-size: 1.85rem; font-weight: 800; margin-bottom: 6px; }
+    .price-amount span { font-size: 0.88rem; font-weight: 500; color: var(--muted); display: block; }
+    .price-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
     .price-list li {
-      font-size: 0.9rem; color: #cbd5e1; padding: 7px 0;
+      font-size: 0.88rem; color: #cbd5e1; padding: 6px 0;
       border-bottom: 1px solid rgba(30, 41, 59, 0.6);
     }
     .price-list li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
-    .card-actions { display: flex; flex-direction: column; gap: 10px; }
-    .mini-copy {
-      background: transparent; border: none; color: var(--muted);
-      font-size: 0.8rem; cursor: pointer; text-decoration: underline;
-      padding: 4px;
-    }
-    .mini-copy:hover { color: var(--text); }
 
     /* FAQ Accordion */
     .faq-section { padding: 72px 0; border-top: 1px solid var(--border); max-width: 820px; margin: 0 auto; }
@@ -385,7 +395,7 @@
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--text); }
 
-    /* Mobile Compatibility Breakpoints */
+    /* Mobile Compatibility */
     @media (max-width: 860px) {
       .tour-grid { grid-template-columns: 1fr; }
       .tour-tabs {
@@ -423,20 +433,20 @@
           <div class="brand-text">JASTRIX <span>CLOUD</span></div>
         </a>
         <div class="nav-links">
+          <a href="#outcomes">Services</a>
           <a href="#tour">Architecture</a>
-          <a href="#benchmarks">Benchmarks</a>
           <a href="#pricing">Engagement</a>
           <a href="#faq">FAQ</a>
           <a href="https://github.com" target="_blank">GitHub</a>
-          <a href="#pricing" class="nav-cta">Free 48-Hr Audit</a>
+          <a href="#pricing" class="nav-cta">20-Min Review</a>
         </div>
         <button class="mobile-toggle" aria-label="Toggle navigation" onclick="toggleMobileMenu()">☰</button>
       </nav>
     </div>
     <div id="mobileMenu" class="mobile-menu">
-      <a href="#tour" onclick="toggleMobileMenu()">Architecture Blueprint</a>
-      <a href="#benchmarks" onclick="toggleMobileMenu()">Proven Benchmarks</a>
-      <a href="#pricing" onclick="toggleMobileMenu()">Pricing &amp; Engagement</a>
+      <a href="#outcomes" onclick="toggleMobileMenu()">Core Outcomes</a>
+      <a href="#tour" onclick="toggleMobileMenu()">Reference Architecture</a>
+      <a href="#pricing" onclick="toggleMobileMenu()">4-Step Engagement</a>
       <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
       <a href="https://github.com" target="_blank">GitHub Organization ↗</a>
     </div>
@@ -445,62 +455,114 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero reveal">
-      <div class="pill-badge"><span class="pill-dot"></span> AI Platform Engineering, Agent Security &amp; AWS FinOps</div>
-      <h1>Production AI infrastructure, <span>without the cloud waste.</span></h1>
+      <div class="pill-badge"><span class="pill-dot"></span> AWS Platform Engineering, FinOps &amp; AI Workload Isolation</div>
+      <h1>Reliable, cost-efficient AWS infrastructure <span>for growing AI &amp; SaaS teams.</span></h1>
       <p>
-        Jastrix Cloud designs zero-trust Kubernetes sandboxes, authenticated MCP gateways, 
-        and automated AWS FinOps pipelines—giving lean Seed &amp; Series-A teams enterprise-grade 
-        reliability without hiring a $180K/yr DevOps team.
+        Jastrix Cloud helps engineering teams of 5–30 eliminate wasted AWS spend, standardize EKS and CI/CD pipelines, 
+        and isolate untrusted AI agent workloads—without the overhead of hiring a full-time platform team.
       </p>
       <div class="cta-row">
-        <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-primary">Request Free 48-Hour Audit</a>
-        <button id="copyBtnHero" class="btn-secondary" onclick="copyEmail('copyBtnHero')">Copy: jastrixcloud@gmail.com</button>
-        <a href="https://github.com" target="_blank" class="btn-secondary">GitHub Blueprint ↗</a>
+        <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('review');" class="btn-primary">Book Free 20-Min Infra Review</a>
+        <button id="copyBtnHero" class="btn-secondary" onclick="copyEmail('copyBtnHero')">Copy: hello@jastrixcloud.com</button>
+        <a href="https://github.com" target="_blank" class="btn-secondary">Reference Repos ↗</a>
       </div>
+      <div class="hero-note">No AWS credentials required for the initial 20-minute architecture review.</div>
 
       <div class="stack-strip">
-        <div class="stack-label">Built for your existing cloud &amp; AI stack</div>
+        <div class="stack-label">Built around standard cloud-native tooling</div>
         <div class="stack-logos">
-          <span>AWS EKS / EC2</span>
-          <span>Kubernetes</span>
+          <span>AWS EKS / ECS / EC2</span>
           <span>Terraform / OpenTofu</span>
+          <span>Kubernetes NetworkPolicy</span>
           <span>gVisor Sandboxes</span>
-          <span>MCP Servers</span>
-          <span>Prometheus &amp; Grafana</span>
-          <span>Redis Cache</span>
+          <span>Prometheus &amp; Alertmanager</span>
+          <span>GitHub Actions / GitOps</span>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Architecture Tour -->
+    <!-- 3 Focused Business Outcomes -->
+    <section id="outcomes" class="outcomes-section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">Focused Engineering Scope</div>
+        <h2>Three business outcomes. Zero bloated retainers.</h2>
+        <p>We prioritize practical AWS reliability and cost control first, with specialized workload isolation for teams running untrusted AI execution.</p>
+      </div>
+
+      <div class="outcome-grid">
+        <div class="outcome-card lead">
+          <div>
+            <span class="outcome-badge badge-lead">Lead Offer · AWS FinOps</span>
+            <h3>Reduce AWS Waste</h3>
+            <p>Identify and safely eliminate idle cloud expenditure without risking critical recovery volumes or production state.</p>
+          </div>
+          <ul class="outcome-bullets">
+            <li>Automated EBS, Elastic IP &amp; snapshot inventory</li>
+            <li>Approval-gated cleanup with pre-delete snapshots</li>
+            <li>EC2 / EKS node right-sizing &amp; Spot scheduling</li>
+            <li>Monthly unit-cost &amp; workload visibility</li>
+          </ul>
+        </div>
+
+        <div class="outcome-card">
+          <div>
+            <span class="outcome-badge badge-core">Core Service · Platform Reliability</span>
+            <h3>Make Deployments Reliable</h3>
+            <p>Free product and ML engineers from babysitting YAML, broken CI/CD pipelines, and undocumented AWS console changes.</p>
+          </div>
+          <ul class="outcome-bullets">
+            <li>Modular, client-owned Terraform / OpenTofu IaC</li>
+            <li>EKS &amp; ECS cluster standardization and upgrades</li>
+            <li>Containerized CI/CD &amp; staged rollback workflows</li>
+            <li>Actionable Prometheus &amp; CloudWatch alerting</li>
+          </ul>
+        </div>
+
+        <div class="outcome-card">
+          <div>
+            <span class="outcome-badge badge-spec">Specialist Differentiator · AI Security</span>
+            <h3>Secure AI &amp; Agent Workloads</h3>
+            <p>Enforce clear network, runtime, and budget boundaries when executing user-triggered code, agents, or internal MCP tools.</p>
+          </div>
+          <ul class="outcome-bullets">
+            <li>gVisor runtime sandboxing &amp; egress NetworkPolicies</li>
+            <li>EC2 IMDSv2 hop-limit &amp; IRSA least-privilege IAM</li>
+            <li>Multi-signal token, runtime &amp; CPU budget caps</li>
+            <li>Authenticated, rate-limited MCP gateway hardening</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Tour (Technically Hardened) -->
     <section id="tour" class="tour-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Interactive Blueprint</div>
-        <h2>Read-only audit in. Hardened infrastructure out.</h2>
-        <p>Click through each layer of our production architecture to inspect the exact Terraform, Kubernetes, and FinOps guardrails we deploy inside your VPC.</p>
+        <div class="section-eyebrow">Reference Architecture</div>
+        <h2>Transparent IaC in. Production guardrails out.</h2>
+        <p>Inspect how we implement approval-gated FinOps, EKS CNI network isolation, multi-signal loop controls, and MCP authentication.</p>
       </div>
 
       <div class="tour-grid">
         <div class="tour-tabs">
           <button class="tour-tab active" onclick="selectTab(0, this)">
-            <div class="tour-step">01 · ZERO-TRUST ISOLATION</div>
-            <h3>Sandbox AI Agent Execution</h3>
-            <p>Block lateral VPC scanning and cloud metadata credential theft with declarative egress NetworkPolicies.</p>
+            <div class="tour-step">01 · APPROVAL-GATED FINOPS</div>
+            <h3>Safe AWS Waste Remediation</h3>
+            <p>Inventory, cost estimation, owner approval, and snapshot backup before any resource is deleted.</p>
           </button>
           <button class="tour-tab" onclick="selectTab(1, this)">
-            <div class="tour-step">02 · LOOP PROTECTION</div>
-            <h3>&lt; 5 Min Rogue Loop Kill-Switch</h3>
-            <p>Detect flat-line CPU and token reasoning loops automatically and terminate runaway pods before bills spike.</p>
+            <div class="tour-step">02 · EKS EGRESS &amp; IMDSv2</div>
+            <h3>Validated Network Isolation</h3>
+            <p>Compatible CNI NetworkPolicy paired with EC2 IMDSv2 hop-limit=1 to block metadata credential theft.</p>
           </button>
           <button class="tour-tab" onclick="selectTab(2, this)">
-            <div class="tour-step">03 · AWS FINOPS PRUNING</div>
-            <h3>Automated Cloud Waste Cleanup</h3>
-            <p>Safe-by-default boto3 &amp; Lambda scanners reclaim ~30% of monthly spend from idle volumes, IPs, and snapshots.</p>
+            <div class="tour-step">03 · BUDGET &amp; LOOP CONTROLS</div>
+            <h3>Multi-Signal Agent Containment</h3>
+            <p>Combine max runtime timeouts, token rate caps, and Prometheus alerts—never blind CPU kills alone.</p>
           </button>
           <button class="tour-tab" onclick="selectTab(3, this)">
-            <div class="tour-step">04 · MCP SECURITY</div>
-            <h3>Authenticated MCP Gateways</h3>
-            <p>Wrap internal Model Context Protocol servers in private subnets behind JWT auth and rate limits.</p>
+            <div class="tour-step">04 · MCP HARDENING</div>
+            <h3>Scoped MCP Gateway Security</h3>
+            <p>Private subnet isolation, OAuth2 token audience validation, least-privilege scopes, and audit trails.</p>
           </button>
         </div>
 
@@ -511,164 +573,165 @@
               <i style="background:#f59e0b;"></i>
               <i style="background:#10b981;"></i>
             </div>
-            <div id="ideFile" class="ide-file">kubernetes/network-policy.yaml</div>
-            <div id="ideStatus" class="ide-status">✓ Verified Egress Guardrail</div>
+            <div id="ideFile" class="ide-file">src/pruner.py (Approval-Gated Workflow)</div>
+            <div id="ideStatus" class="ide-status">✓ DRY_RUN + Approval Gate</div>
           </div>
-          <pre id="ideCode" class="ide-body">apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: agent-egress-sandbox
-  namespace: ai-agents
-spec:
-  podSelector: {}
-  policyTypes: [Egress]
-  egress:
-  - to:
-    - ipBlock:
-        cidr: 0.0.0.0/0
-        except:
-        - 10.0.0.0/8         # Block internal VPC &amp; RDS databases
-        - 172.16.0.0/12      # Block lateral cluster pod traffic
-        - 192.168.0.0/16     # Block private hybrid networks
-        - 169.254.169.254/32 # Block AWS IMDS IAM credential theft</pre>
+          <pre id="ideCode" class="ide-body">$ DRY_RUN=true AWS_REGION=us-east-1 python3 src/pruner.py
+
+=== Jastrix Cloud AWS FinOps Inventory (us-east-1) ===
+1. [EBS]  vol-09a8f12c (250 GB, untagged) -> Est. $20.00/mo [Needs Owner Sign-Off]
+2. [EIP]  54.210.88.14 (unassociated)     -> Est. $3.60/mo  [Safe Candidate]
+3. [SNAP] snap-04c19b77 (1200 GB, >30d)   -> Est. $60.00/mo [Verify Retention Policy]
+
+Workflow: Inventory -> Cost Estimate -> Owner Approval -> Snapshot -> Audit Log
+Status: DRY_RUN=true (Zero resources modified without explicit approval)</pre>
           <div class="ide-footer">
-            <span id="ideImpact"><strong>Security Outcome:</strong> AI agents execute code safely without reaching internal DBs.</span>
-            <a href="https://github.com" target="_blank" style="color:#60a5fa; text-decoration:none; font-weight:600;">View Full Repo →</a>
+            <span id="ideImpact"><strong>FinOps Safeguard:</strong> Protects DR/backup volumes while surfacing clear monthly savings.</span>
+            <a href="https://github.com" target="_blank" style="color:#60a5fa; text-decoration:none; font-weight:600;">Inspect Repo →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Benchmarks Section -->
+    <!-- Engineering Validation Targets (Honest & Defensible) -->
     <section id="benchmarks" class="bench-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Proven Field Benchmarks</div>
-        <h2>Measurable savings &amp; speed, verified in production.</h2>
-        <p>Every engagement targets clear financial and reliability metrics—never vague consulting hours.</p>
+        <div class="section-eyebrow">Engineering Validation Targets</div>
+        <h2>Clear operational goals, validated before rollout.</h2>
+        <p>Every engagement starts with a baseline measurement so you can verify actual before-and-after impact in your own AWS account.</p>
       </div>
 
       <div class="bench-grid">
         <div class="bench-card">
           <div>
-            <div class="bench-tag">AWS FinOps &amp; Storage Hygiene</div>
-            <h3>Automated Cloud Spend Recovery</h3>
-            <p>Continuous lifecycle auditing eliminates unattached EBS volumes, orphaned Elastic IPs, stale snapshots, and underutilized compute nodes.</p>
+            <div class="bench-tag">AWS FinOps Assessment</div>
+            <h3>Idle Spend &amp; Compute Optimization</h3>
+            <p>Typical cloud waste identified during initial AWS storage, Elastic IP, and node utilization assessments.</p>
           </div>
           <div class="bench-compare">
-            <div class="bench-box"><span>Jastrix Cloud</span><strong class="good">30% Saved</strong></div>
-            <div class="bench-box"><span>Unmanaged Drift</span><strong class="bad">100% Spend</strong></div>
+            <div class="bench-box"><span>Target Savings Range</span><strong class="good">10% – 30%</strong></div>
+            <div class="bench-box"><span>Cleanup Policy</span><strong class="bad">Approval-Gated</strong></div>
           </div>
         </div>
 
         <div class="bench-card">
           <div>
-            <div class="bench-tag">Autonomous Agent Guardrails</div>
-            <h3>Runaway Compute Loop Termination</h3>
-            <p>Prometheus anomaly detection + automated pod termination stops infinite agent reasoning loops before they drain GPU and API budgets.</p>
+            <div class="bench-tag">Agent Execution Controls</div>
+            <h3>Runaway Loop &amp; Budget Containment</h3>
+            <p>Multi-signal Prometheus + Alertmanager remediation combining runtime timeouts, token caps, and controlled pod termination.</p>
           </div>
           <div class="bench-compare">
-            <div class="bench-box"><span>Jastrix Kill-Switch</span><strong class="good">&lt; 5 Min</strong></div>
-            <div class="bench-box"><span>Manual Discovery</span><strong class="bad">Hours / Overnight</strong></div>
+            <div class="bench-box"><span>Detection Target</span><strong class="good">&lt; 5 Min</strong></div>
+            <div class="bench-box"><span>Trigger Logic</span><strong class="bad">Multi-Signal</strong></div>
           </div>
         </div>
 
         <div class="bench-card">
           <div>
-            <div class="bench-tag">Observability &amp; GitOps</div>
-            <h3>Automated Incident Triage</h3>
-            <p>Structured telemetry hooks and modular Terraform/OpenTofu pipelines eliminate manual debugging bottlenecks and guarantee zero-downtime deploys.</p>
+            <div class="bench-tag">Terraform &amp; CI/CD Standardization</div>
+            <h3>Repeatable Delivery &amp; Rollbacks</h3>
+            <p>Modular Infrastructure-as-Code and automated health checks designed to minimize deployment downtime and manual intervention.</p>
           </div>
           <div class="bench-compare">
-            <div class="bench-box"><span>Triage Effort</span><strong class="good">-60% Faster</strong></div>
-            <div class="bench-box"><span>Manual Log Hunting</span><strong class="bad">Baseline</strong></div>
+            <div class="bench-box"><span>Code Ownership</span><strong class="good">100% Client</strong></div>
+            <div class="bench-box"><span>Vendor Lock-In</span><strong class="bad">Zero</strong></div>
           </div>
         </div>
       </div>
+      <p class="disclaimer-note">* Benchmarks reflect reference architecture targets and assessment ranges; actual savings and performance depend on existing AWS workload profile.</p>
     </section>
 
-    <!-- Capabilities & Enterprise Trust -->
+    <!-- Operational & Security Guarantees -->
     <section id="capabilities" class="cap-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Nothing Is a Black Box</div>
-        <h2>Built for lean teams. Your IP stays yours.</h2>
-        <p>We write clean, documented Terraform and Kubernetes code directly inside your repository—zero proprietary lock-in.</p>
+        <div class="section-eyebrow">Operational Hygiene</div>
+        <h2>Scoped access. Clean handoff. Clear SLAs.</h2>
+        <p>Designed specifically for lean engineering organizations that need reliable infrastructure help without enterprise bureaucracy.</p>
       </div>
 
       <div class="trust-grid">
         <div class="trust-item">
-          <h4>Read-Only Audit First</h4>
-          <p>Our 48-hour diagnostic requires only view-only IAM permissions—we cannot modify or touch your production workloads.</p>
+          <h4>Scoped Cross-Account IAM</h4>
+          <p>Assessments use temporary, read-only cross-account IAM roles with External IDs—never permanent access keys or write permissions.</p>
         </div>
         <div class="trust-item">
-          <h4>100% Client-Owned Code</h4>
-          <p>Every Terraform module, Python FinOps script, and Kubernetes YAML lives in your GitHub org under your full ownership.</p>
+          <h4>100% Client-Owned IaC</h4>
+          <p>All Terraform, OpenTofu, and Kubernetes manifests are committed directly into your GitHub organization with runbooks included.</p>
         </div>
         <div class="trust-item">
-          <h4>Private VPC Isolation</h4>
-          <p>Your customer data and LLM prompts never leave your cloud perimeter or pass through third-party servers.</p>
+          <h4>Explicit Security Boundaries</h4>
+          <p>We validate CNI enforcement, IMDSv2 hop limits, and runtime isolation boundaries rather than relying on default YAML assumptions.</p>
         </div>
         <div class="trust-item">
-          <h4>US Timezone Overlap</h4>
-          <p>Daily async updates in Slack plus live working overlap for fast incident response and sprint reviews.</p>
+          <h4>Defined Business-Hours SLA</h4>
+          <p>Structured US timezone overlap, predictable response windows, and transparent monthly hour boundaries—no fake 24/7 promises.</p>
         </div>
       </div>
     </section>
 
-    <!-- Transparent Engagement & Pricing with Predefined Email Templates -->
+    <!-- 4-Step Commercial Funnel -->
     <section id="pricing" class="pricing-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Transparent Engagement</div>
-        <h2>Start free. Scale only when you see ROI.</h2>
-        <p>Clear fixed-scope pricing designed to pay for itself through recovered AWS spend and engineering hours.</p>
+        <div class="section-eyebrow">4-Step Engagement Ladder</div>
+        <h2>Start with a 20-minute conversation. Earn trust step by step.</h2>
+        <p>No credential sharing on day one, and no multi-month lock-ins before we prove value on a focused scope.</p>
       </div>
 
       <div class="pricing-grid">
-        <!-- Tier 1: Free Audit -->
+        <!-- Step 1: Free 20-Min Review -->
         <div class="price-card">
-          <div class="price-tier">STEP 01 · DIAGNOSTIC</div>
-          <div class="price-amount">$0 <span>/ 48 hours</span></div>
-          <p class="price-desc">Zero-risk read-only audit of your AWS account and Kubernetes/AI architecture.</p>
+          <div class="price-tier">STEP 01 · DISCOVERY</div>
+          <div class="price-amount">$0 <span>20-Minute Review</span></div>
+          <p class="price-desc">Discuss your current AWS stack, monthly spend level, and bottlenecks. Zero credentials needed.</p>
           <ul class="price-list">
-            <li>Read-only IAM cost &amp; waste scan</li>
-            <li>VPC, IAM &amp; Kubernetes security review</li>
-            <li>1-page prioritized savings &amp; fix roadmap</li>
-            <li>Zero obligation or contract</li>
+            <li>High-level AWS &amp; K8s architecture review</li>
+            <li>Identify top FinOps or reliability quick wins</li>
+            <li>Confirm if an assessment fits your spend</li>
+            <li>Zero access or commitment required</li>
           </ul>
-          <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-secondary">Start Free Audit</a>
-          </div>
+          <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('review');" class="btn-secondary" style="text-align:center;">Book 20-Min Review</a>
         </div>
 
-        <!-- Tier 2: Fixed Sprint -->
+        <!-- Step 2: Paid Assessment -->
+        <div class="price-card">
+          <div class="price-tier">STEP 02 · SCOPED AUDIT</div>
+          <div class="price-amount">$500–$1,000 <span>48–72 Hr Assessment</span></div>
+          <p class="price-desc">Scoped read-only IAM diagnostic—100% credited toward your implementation sprint if you proceed.</p>
+          <ul class="price-list">
+            <li>Read-only cross-account AWS cost scan</li>
+            <li>EKS, IAM, IMDSv2 &amp; NetworkPolicy audit</li>
+            <li>Prioritized savings &amp; remediation plan</li>
+            <li>100% credited toward Step 03 sprint</li>
+          </ul>
+          <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('assessment');" class="btn-secondary" style="text-align:center;">Request Assessment</a>
+        </div>
+
+        <!-- Step 3: Pilot Implementation Sprint -->
         <div class="price-card featured">
-          <div class="price-tier">STEP 02 · FIXED SPRINT</div>
-          <div class="price-amount">$2,500–$4,500 <span>/ one-time</span></div>
-          <p class="price-desc">1-to-2 week implementation sprint deploying production guardrails and FinOps automation.</p>
+          <div class="price-tier">STEP 03 · PILOT SPRINT</div>
+          <div class="price-amount">$1,500–$2,500 <span>Initial Pilot Rate (Std. $2.5K–$4.5K)</span></div>
+          <p class="price-desc">1-to-2 week fixed-scope sprint delivering one high-impact improvement into your AWS environment.</p>
           <ul class="price-list">
-            <li>Zero-trust K8s agent sandboxes &amp; loop kill-switch</li>
-            <li>Automated AWS EBS/EIP/Snapshot pruning</li>
-            <li>Authenticated MCP gateway &amp; Redis caching</li>
-            <li>100% client-owned Terraform/OpenTofu IaC</li>
+            <li>Approval-gated FinOps &amp; compute right-sizing</li>
+            <li>Terraform / OpenTofu &amp; CI/CD standardization</li>
+            <li>EKS agent isolation &amp; loop budget controls</li>
+            <li>100% client-owned code + documentation</li>
           </ul>
-          <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('sprint');" class="btn-primary">Book Implementation Sprint</a>
-          </div>
+          <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('sprint');" class="btn-primary" style="text-align:center;">Inquire About Pilot Sprint</a>
         </div>
 
-        <!-- Tier 3: Retainer -->
+        <!-- Step 4: Fractional Partner -->
         <div class="price-card">
-          <div class="price-tier">STEP 03 · OPTIONAL PARTNER</div>
-          <div class="price-amount">$3,500–$5,000 <span>/ month</span></div>
-          <p class="price-desc">Fractional platform engineering retainer—75% less than a full-time US DevOps hire.</p>
+          <div class="price-tier">STEP 04 · ONGOING</div>
+          <div class="price-amount">$3,500–$5,000 <span>/ month (Optional)</span></div>
+          <p class="price-desc">Fractional platform engineering with defined monthly hours and business-hours support SLA.</p>
           <ul class="price-list">
-            <li>Ongoing AWS FinOps &amp; GPU scaling governance</li>
-            <li>24/7 Prometheus alerting &amp; incident response</li>
-            <li>Zero-downtime GitOps pipeline maintenance</li>
+            <li>Ongoing AWS FinOps &amp; spend governance</li>
+            <li>CI/CD, EKS upgrades &amp; IaC maintenance</li>
+            <li>Prometheus alerting &amp; incident runbooks</li>
             <li>Month-to-month flexibility (cancel anytime)</li>
           </ul>
-          <div class="card-actions">
-            <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('retainer');" class="btn-secondary">Inquire About Retainer</a>
-          </div>
+          <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('retainer');" class="btn-secondary" style="text-align:center;">Discuss Retainer</a>
         </div>
       </div>
     </section>
@@ -677,39 +740,38 @@ spec:
     <section id="faq" class="faq-section reveal">
       <div class="section-header" style="text-align:center; margin: 0 auto 36px;">
         <div class="section-eyebrow">FAQ</div>
-        <h2>Common questions from engineering leaders.</h2>
+        <h2>Practical questions from founders and CTOs.</h2>
       </div>
 
       <details>
-        <summary>What access do you need for the free 48-hour audit?</summary>
-        <p>Only a temporary, read-only AWS IAM role (such as ReadOnlyAccess + Billing view) or read-only kubeconfig on a staging cluster. We never ask for write permissions or access to customer database records during an audit.</p>
+        <summary>Do we need to share AWS credentials before talking to you?</summary>
+        <p>No. Step 01 is a free 20-minute architecture and spend review over screen-share with zero credential sharing. If we move to a scoped assessment (Step 02), we provide a minimal, read-only cross-account IAM role template that you control and can revoke in one click.</p>
       </details>
       <details>
-        <summary>We already have backend/ML engineers—why bring in Jastrix Cloud?</summary>
-        <p>Senior product and ML engineers should focus on shipping features, not babysitting Terraform, debugging YAML network policies, or chasing idle AWS volumes. We handle the infrastructure layer in days so your core team stays 100% focused on product.</p>
+        <summary>We run AWS ECS or EC2—do we need Kubernetes (EKS) to work with you?</summary>
+        <p>Not at all. Many 5–30 person SaaS and AI teams run best on ECS, RDS, or EC2 without the overhead of EKS. We optimize whichever AWS architecture you already run rather than forcing unnecessary complexity.</p>
       </details>
       <details>
-        <summary>Do we own the Terraform and Kubernetes code you write?</summary>
-        <p>Yes, 100%. Everything we build is committed directly into your company's GitHub repositories using standard open-source tools (Terraform, OpenTofu, Kubernetes, Prometheus) with zero proprietary vendor lock-in.</p>
+        <summary>How do you ensure automated FinOps cleanup doesn't delete critical backups?</summary>
+        <p>Our FinOps workflow enforces a strict multi-step safeguard: automated inventory and cost estimation first, followed by explicit owner approval, snapshot verification, and an audit log before any volume or snapshot is removed.</p>
       </details>
       <details>
-        <summary>How quickly can we get started?</summary>
-        <p>Email jastrixcloud@gmail.com with a brief note on your current cloud stack. We can kick off your free 48-hour read-only audit within 24 hours.</p>
+        <summary>What are your support hours and response expectations?</summary>
+        <p>We operate with defined US timezone overlap and clear business-hours response SLAs, backed by automated Prometheus/CloudWatch alerting and documented runbooks for your engineering team.</p>
       </details>
     </section>
 
     <!-- Bottom CTA -->
     <section id="audit" class="bottom-cta reveal">
-      <h2>Your next cloud upgrade starts with a 48-hour audit.</h2>
+      <h2>Start with a 20-minute infrastructure conversation.</h2>
       <p>
-        Stop letting idle cloud resources, slow pipelines, or unguarded AI agents drain your runway. 
-        Reach out directly to schedule your free read-only infrastructure review.
+        Tell us a bit about your current AWS setup and where cloud bills or deployment bottlenecks are slowing your team down.
       </p>
       <div class="cta-row">
-        <a href="mailto:jastrixcloud@gmail.com" onclick="event.preventDefault(); openPredefinedEmail('audit');" class="btn-primary">Email jastrixcloud@gmail.com</a>
+        <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('review');" class="btn-primary">Email hello@jastrixcloud.com</a>
         <button id="copyBtnBottom" class="btn-secondary" onclick="copyEmail('copyBtnBottom')">Copy Email Address</button>
       </div>
-      <div class="inbox-note">Direct Inbox: <strong>jastrixcloud@gmail.com</strong> · Response within 12 hours</div>
+      <div class="inbox-note">Direct Inbox: <strong>hello@jastrixcloud.com</strong> · Response within 1 business day</div>
     </section>
   </main>
 
@@ -725,7 +787,7 @@ spec:
       </div>
       <div>
         <a href="https://github.com" target="_blank">GitHub</a> · 
-        <a href="mailto:jastrixcloud@gmail.com">jastrixcloud@gmail.com</a>
+        <a href="mailto:hello@jastrixcloud.com">hello@jastrixcloud.com</a>
       </div>
     </div>
   </footer>
@@ -733,13 +795,29 @@ spec:
   <script>
     const tourData = [
       {
-        file: "kubernetes/network-policy.yaml",
-        status: "✓ Verified Egress Guardrail",
-        impact: "<strong>Security Outcome:</strong> AI agents execute code safely without reaching internal DBs.",
-        code: `apiVersion: networking.k8s.io/v1
+        file: "src/pruner.py (Approval-Gated Workflow)",
+        status: "✓ DRY_RUN + Approval Gate",
+        impact: "<strong>FinOps Safeguard:</strong> Protects DR/backup volumes while surfacing clear monthly savings.",
+        code: `$ DRY_RUN=true AWS_REGION=us-east-1 python3 src/pruner.py
+
+=== Jastrix Cloud AWS FinOps Inventory (us-east-1) ===
+1. [EBS]  vol-09a8f12c (250 GB, untagged) -> Est. $20.00/mo [Needs Owner Sign-Off]
+2. [EIP]  54.210.88.14 (unassociated)     -> Est. $3.60/mo  [Safe Candidate]
+3. [SNAP] snap-04c19b77 (1200 GB, >30d)   -> Est. $60.00/mo [Verify Retention Policy]
+
+Workflow: Inventory -> Cost Estimate -> Owner Approval -> Snapshot -> Audit Log
+Status: DRY_RUN=true (Zero resources modified without explicit approval)`
+      },
+      {
+        file: "kubernetes/eks-egress-imdsv2.yaml",
+        status: "✓ CNI Policy + IMDSv2 Hop-Limit",
+        impact: "<strong>Security Boundary:</strong> Enforced via compatible EKS CNI + EC2 hop-limit=1.",
+        code: `# Requires CNI NetworkPolicy support (AWS VPC CNI / Cilium / Calico)
+# + EC2 MetadataHttpPutResponseHopLimit = 1 on worker nodes
+apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: agent-egress-sandbox
+  name: agent-egress-isolation
   namespace: ai-agents
 spec:
   podSelector: {}
@@ -749,103 +827,53 @@ spec:
     - ipBlock:
         cidr: 0.0.0.0/0
         except:
-        - 10.0.0.0/8         # Block internal VPC & RDS databases
+        - 10.0.0.0/8         # Block internal VPC & RDS subnets
         - 172.16.0.0/12      # Block lateral cluster pod traffic
         - 192.168.0.0/16     # Block private hybrid networks
-        - 169.254.169.254/32 # Block AWS IMDS IAM credential theft`
+        - 169.254.169.254/32 # Block cloud metadata endpoint`
       },
       {
-        file: "monitoring/alert-rules.yaml",
-        status: "✓ < 5 Min Automated Termination",
-        impact: "<strong>Cost & Stability Outcome:</strong> Infinite reasoning loops are terminated in under 5 minutes.",
-        code: `apiVersion: coreos.com
+        file: "monitoring/multi-signal-loop-guard.yaml",
+        status: "✓ Token + Runtime + CPU Guard",
+        impact: "<strong>Containment Logic:</strong> Prevents false kills on valid batch jobs while catching silent token loops.",
+        code: `# Multi-signal loop protection: runtime cap + token budget + CPU anomaly
+apiVersion: coreos.com
 kind: PrometheusRule
 metadata:
-  name: ai-agent-loop-killswitch
+  name: agent-budget-and-loop-guard
   namespace: ai-agents
 spec:
   groups:
-  - name: agent-anomaly-detection
+  - name: agent-containment
     rules:
-    - alert: RogueAgentInfiniteLoop
-      expr: rate(container_cpu_usage_seconds_total{namespace="ai-agents"}[3m]) > 0.85
-      for: 3m
+    - alert: AgentRunawayBudgetOrLoop
+      expr: |
+        (agent_run_duration_seconds > 300 and rate(agent_llm_tokens_total[3m]) > 500)
+        or (rate(container_cpu_usage_seconds_total{namespace="ai-agents"}[4m]) > 0.85)
+      for: 2m
       labels:
         severity: critical
-        action: auto-terminate-pod`
+        remediation: policy-gated-throttle-or-terminate`
       },
       {
-        file: "src/pruner.py (DRY_RUN=true)",
-        status: "✓ ~30% Monthly AWS Spend Recovered",
-        impact: "<strong>FinOps Outcome:</strong> Safe read-only scanner pinpoints idle EBS, EIPs, and snapshots.",
-        code: `$ DRY_RUN=true AWS_REGION=us-east-1 python3 src/pruner.py
-
-=== Jastrix Cloud AWS FinOps Scan (us-east-1) | DRY_RUN=true ===
-[EBS]  Unattached volume vol-09a8f12c (250 GB)  -> Est. $20.00/mo
-[EIP]  Unassociated Elastic IP 54.210.88.14     -> Est. $3.60/mo
-[SNAP] Stale snapshot snap-04c19b77 (1200 GB)   -> Est. $60.00/mo
-[EKS]  Over-provisioned staging nodegroup       -> Est. $410.00/mo
-=== Estimated Monthly AWS Savings: $493.60/mo (31.4% reduction) ===`
-      },
-      {
-        file: "gateway/mcp-auth-route.yaml",
-        status: "✓ JWT + Rate Limiting Enforced",
-        impact: "<strong>MCP Outcome:</strong> Claude & Cursor connect to internal data via authenticated tunnels.",
-        code: `apiVersion: traefik.io/v1alpha1
+        file: "gateway/mcp-security-controls.yaml",
+        status: "✓ OAuth2 Audience + Scoped Tools",
+        impact: "<strong>MCP Hardening:</strong> Validates token audience, tool permissions, and audit trails.",
+        code: `# Beyond basic auth: audience validation, tool scoping & audit logging
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: mcp-enterprise-guardrail
+  name: mcp-security-chain
   namespace: mcp-prod
 spec:
   chain:
     middlewares:
-      - name: jwt-oauth2-verify   # Reject unauthenticated requests (401)
-      - name: token-rate-limiter  # Cap burst calls per workspace
-      - name: private-vpc-egress  # Route strictly inside private subnet`
+      - name: oauth2-audience-check   # Validate issuer & intended MCP audience
+      - name: tool-scope-enforcer     # Least-privilege read/write tool allowlist
+      - name: workspace-rate-limiter  # Prevent burst exfiltration & runaway calls
+      - name: structured-audit-logger # Attribution log per request & tool call`
       }
     ];
-
-    const emailTemplates = {
-      audit: `To: jastrixcloud@gmail.com
-Subject: Request: Free 48-Hour Read-Only Cloud Audit
-
-Hi Jastrix Cloud Team,
-
-We'd like to schedule a Free 48-Hour Read-Only Cloud & Security Audit.
-
-- Company Name: 
-- Cloud Provider & Stack (AWS, Kubernetes, etc.): 
-- Approx. Monthly Cloud Spend: 
-- Key Areas to Check (FinOps / Agent Sandboxes / MCP / CI-CD): 
-
-Best,`,
-      sprint: `To: jastrixcloud@gmail.com
-Subject: Booking Inquiry: Fixed-Scope Implementation Sprint
-
-Hi Jastrix Cloud Team,
-
-We're interested in booking a 1-to-2 week Fixed-Scope Implementation Sprint.
-
-- Company Name: 
-- Target Deliverables (Agent Sandbox / AWS FinOps / MCP Gateway / Terraform IaC): 
-- Desired Kickoff Timeline: 
-- Best Time for a 15-Min Scope Call: 
-
-Best,`,
-      retainer: `To: jastrixcloud@gmail.com
-Subject: Inquiry: Fractional Platform Partner Retainer
-
-Hi Jastrix Cloud Team,
-
-We'd like to learn more about your Fractional Platform Partner monthly retainer.
-
-- Company Name: 
-- Engineering Team Size: 
-- Current Infrastructure & Ongoing Needs (FinOps, K8s, CI/CD, 24/7 Alerts): 
-- Preferred Time for an Intro Call: 
-
-Best,`
-    };
 
     function selectTab(index, btn) {
       document.querySelectorAll(".tour-tab").forEach(t => t.classList.remove("active"));
@@ -861,38 +889,36 @@ Best,`
       }, 120);
     }
 
-    function copyEmail(btnId) {
-      navigator.clipboard.writeText("jastrixcloud@gmail.com");
-      const btn = document.getElementById(btnId);
-      const original = btn.textContent;
-      btn.textContent = "Copied: jastrixcloud@gmail.com ✓";
-      setTimeout(() => { btn.textContent = original; }, 2500);
-    }
-
-    function copyTemplate(type, btn) {
-      navigator.clipboard.writeText(emailTemplates[type]);
-      const original = btn.textContent;
-      btn.textContent = "Template + email copied ✓";
-      setTimeout(() => { btn.textContent = original; }, 2500);
-    }
-
     function openPredefinedEmail(type) {
       const configs = {
-        audit: {
-          subject: "Request: Free 48-Hour Read-Only Cloud Audit",
-          body: "Hi Jastrix Cloud Team,\n\nWe'd like to schedule a Free 48-Hour Read-Only Cloud & Security Audit.\n\n- Company Name: \n- Cloud Provider & Stack (AWS, Kubernetes, etc.): \n- Approx. Monthly Cloud Spend: \n- Key Areas to Check (FinOps / Agent Sandboxes / MCP / CI-CD): \n\nBest,"
+        review: {
+          subject: "20-Minute AWS & Infrastructure Review — [Company Name]",
+          body: "Hi Jastrix Cloud Team,\n\nWe'd like to schedule a free 20-minute infrastructure and cost review (no credentials needed).\n\n- Company Name: \n- Engineering Team Size: \n- Current AWS Setup (EKS / ECS / EC2 / RDS): \n- Main Priority (AWS Cost Reduction / Deployment Reliability / AI Workload Isolation): \n- Preferred Time Window: \n\nBest,"
+        },
+        assessment: {
+          subject: "Scoped Cloud & Security Assessment Inquiry — [Company Name]",
+          body: "Hi Jastrix Cloud Team,\n\nWe're interested in the 48-72 hour Scoped Cloud & Security Assessment ($500-$1,000, credited toward implementation).\n\n- Company Name: \n- Approx. Monthly AWS Spend: \n- Key Areas to Assess (FinOps / EKS Security / CI-CD / AI Workloads): \n- Best Time for a Brief Kickoff Call: \n\nBest,"
         },
         sprint: {
-          subject: "Booking Inquiry: Fixed-Scope Implementation Sprint",
-          body: "Hi Jastrix Cloud Team,\n\nWe're interested in booking a 1-to-2 week Fixed-Scope Implementation Sprint.\n\n- Company Name: \n- Target Deliverables (Agent Sandbox / AWS FinOps / MCP Gateway / Terraform IaC): \n- Desired Kickoff Timeline: \n- Best Time for a 15-Min Scope Call: \n\nBest,"
+          subject: "Pilot Implementation Sprint Inquiry — [Company Name]",
+          body: "Hi Jastrix Cloud Team,\n\nWe'd like to discuss a 1-to-2 week Pilot Implementation Sprint.\n\n- Company Name: \n- Target Outcome (AWS Waste Cleanup / Terraform & CI-CD / EKS Agent Isolation): \n- Desired Timeline: \n- Best Time for a 20-Min Scope Call: \n\nBest,"
         },
         retainer: {
-          subject: "Inquiry: Fractional Platform Partner Retainer",
-          body: "Hi Jastrix Cloud Team,\n\nWe'd like to learn more about your Fractional Platform Partner monthly retainer.\n\n- Company Name: \n- Engineering Team Size: \n- Current Infrastructure & Ongoing Needs (FinOps, K8s, CI/CD, 24/7 Alerts): \n- Preferred Time for an Intro Call: \n\nBest,"
+          subject: "Fractional Platform Engineering Inquiry — [Company Name]",
+          body: "Hi Jastrix Cloud Team,\n\nWe'd like to explore ongoing Fractional Platform Engineering support.\n\n- Company Name: \n- Engineering Team Size: \n- Current AWS Stack & Ongoing Needs: \n- Preferred Time for an Intro Call: \n\nBest,"
         }
       };
-      const cfg = configs[type] || configs.audit;
-      const q = String.fromCharCode(63); window.location.href = "mailto:jastrixcloud@gmail.com" + q + "subject=" + encodeURIComponent(cfg.subject) + "&body=" + encodeURIComponent(cfg.body);
+      const cfg = configs[type] || configs.review;
+      const q = String.fromCharCode(63);
+      window.location.href = "mailto:hello@jastrixcloud.com" + q + "subject=" + encodeURIComponent(cfg.subject) + "&body=" + encodeURIComponent(cfg.body);
+    }
+
+    function copyEmail(btnId) {
+      navigator.clipboard.writeText("hello@jastrixcloud.com");
+      const btn = document.getElementById(btnId);
+      const original = btn.textContent;
+      btn.textContent = "Copied: hello@jastrixcloud.com ✓";
+      setTimeout(() => { btn.textContent = original; }, 2500);
     }
 
     function toggleMobileMenu() {
@@ -901,9 +927,7 @@ Best,`
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("visible");
       });
     }, { threshold: 0.08 });
 
