@@ -455,11 +455,12 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero reveal">
-      <div class="pill-badge"><span class="pill-dot"></span> AWS Platform Engineering, FinOps &amp; AI Workload Isolation</div>
-      <h1>Reliable, cost-efficient AWS infrastructure <span>for growing AI &amp; SaaS teams.</span></h1>
+      <div class="pill-badge"><span class="pill-dot"></span> AI Platform Engineering · AgentOps Security · MCP Infrastructure · AI FinOps</div>
+      <h1>Engineering the infrastructure behind <span>growing AI companies.</span></h1>
       <p>
-        Jastrix Cloud helps engineering teams of 5–30 eliminate wasted AWS spend, standardize EKS and CI/CD pipelines, 
-        and isolate untrusted AI agent workloads—without the overhead of hiring a full-time platform team.
+        We help AI and SaaS companies build scalable cloud platforms, secure autonomous workloads, 
+        connect AI agents to enterprise systems, and control infrastructure costs.<br/>
+        <strong style="color:#f8fafc; letter-spacing:0.04em; display:inline-block; margin-top:10px;">Build. Scale. Secure. Optimize.</strong>
       </p>
       <div class="cta-row">
         <a href="mailto:hello@jastrixcloud.com" onclick="event.preventDefault(); openPredefinedEmail('review');" class="btn-primary">Book Free 20-Min Infra Review</a>
@@ -481,54 +482,72 @@
       </div>
     </section>
 
-    <!-- 3 Focused Business Outcomes -->
+    <!-- 4 Core Service Pillars -->
     <section id="outcomes" class="outcomes-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Focused Engineering Scope</div>
-        <h2>Three business outcomes. Zero bloated retainers.</h2>
-        <p>We prioritize practical AWS reliability and cost control first, with specialized workload isolation for teams running untrusted AI execution.</p>
+        <div class="section-eyebrow">Build · Scale · Secure · Optimize</div>
+        <h2>AI Infrastructure &amp; Platform Engineering.</h2>
+        <p>Help AI companies build, scale, and operate secure, reliable, and cost-efficient infrastructure across four core pillars.</p>
       </div>
 
-      <div class="outcome-grid">
+      <div class="outcome-grid" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));">
         <div class="outcome-card lead">
           <div>
-            <span class="outcome-badge badge-lead">Lead Offer · AWS FinOps</span>
-            <h3>Reduce AWS Waste</h3>
-            <p>Identify and safely eliminate idle cloud expenditure without risking critical recovery volumes or production state.</p>
+            <span class="outcome-badge badge-lead">01 · Build &amp; Scale</span>
+            <h3>AI Platform Engineering</h3>
+            <p>Scalable, reliable cloud foundations engineered so product and ML teams ship fast without infrastructure bottlenecks.</p>
           </div>
           <ul class="outcome-bullets">
-            <li>Automated EBS, Elastic IP &amp; snapshot inventory</li>
-            <li>Approval-gated cleanup with pre-delete snapshots</li>
-            <li>EC2 / EKS node right-sizing &amp; Spot scheduling</li>
-            <li>Monthly unit-cost &amp; workload visibility</li>
+            <li>AWS infrastructure and EKS</li>
+            <li>Terraform / OpenTofu and GitOps</li>
+            <li>CI/CD and deployment automation</li>
+            <li>Observability and reliability</li>
+            <li>Scalable workload infrastructure</li>
           </ul>
         </div>
 
         <div class="outcome-card">
           <div>
-            <span class="outcome-badge badge-core">Core Service · Platform Reliability</span>
-            <h3>Make Deployments Reliable</h3>
-            <p>Free product and ML engineers from babysitting YAML, broken CI/CD pipelines, and undocumented AWS console changes.</p>
+            <span class="outcome-badge badge-spec">02 · Protect AI Execution</span>
+            <h3>Sandboxed AgentOps</h3>
+            <p>Strict runtime, network, and budget containment around autonomous agents executing code or external tools.</p>
           </div>
           <ul class="outcome-bullets">
-            <li>Modular, client-owned Terraform / OpenTofu IaC</li>
-            <li>EKS &amp; ECS cluster standardization and upgrades</li>
-            <li>Containerized CI/CD &amp; staged rollback workflows</li>
-            <li>Actionable Prometheus &amp; CloudWatch alerting</li>
+            <li>gVisor and microVM isolation</li>
+            <li>Agent execution environments</li>
+            <li>Network egress restrictions</li>
+            <li>Secrets and credential protection</li>
+            <li>Runtime budgets and automated containment</li>
           </ul>
         </div>
 
         <div class="outcome-card">
           <div>
-            <span class="outcome-badge badge-spec">Specialist Differentiator · AI Security</span>
-            <h3>Secure AI &amp; Agent Workloads</h3>
-            <p>Enforce clear network, runtime, and budget boundaries when executing user-triggered code, agents, or internal MCP tools.</p>
+            <span class="outcome-badge badge-core">03 · Connect &amp; Govern</span>
+            <h3>Enterprise MCP &amp; Tool Orchestration</h3>
+            <p>Production-grade Model Context Protocol deployments connecting AI agents safely to internal company systems.</p>
           </div>
           <ul class="outcome-bullets">
-            <li>gVisor runtime sandboxing &amp; egress NetworkPolicies</li>
-            <li>EC2 IMDSv2 hop-limit &amp; IRSA least-privilege IAM</li>
-            <li>Multi-signal token, runtime &amp; CPU budget caps</li>
-            <li>Authenticated, rate-limited MCP gateway hardening</li>
+            <li>Private MCP server deployment</li>
+            <li>Authentication and authorization</li>
+            <li>Tool-level permissions</li>
+            <li>Secure API integrations</li>
+            <li>Audit trails and access governance</li>
+          </ul>
+        </div>
+
+        <div class="outcome-card">
+          <div>
+            <span class="outcome-badge badge-lead">04 · Control Expenditure</span>
+            <h3>AI FinOps &amp; Cost Governance</h3>
+            <p>Continuous visibility and automated guardrails across GPU compute, inference endpoints, and cloud storage.</p>
+          </div>
+          <ul class="outcome-bullets">
+            <li>GPU and compute optimization</li>
+            <li>Model and inference cost management</li>
+            <li>Token and API usage monitoring</li>
+            <li>Prompt caching and resource optimization</li>
+            <li>Cloud cost governance and automation</li>
           </ul>
         </div>
       </div>
@@ -537,8 +556,8 @@
     <!-- Interactive Architecture Tour (Technically Hardened) -->
     <section id="tour" class="tour-section reveal">
       <div class="section-header">
-        <div class="section-eyebrow">Reference Architecture</div>
-        <h2>Transparent IaC in. Production guardrails out.</h2>
+        <div class="section-eyebrow">Jastrix Flagship Demonstration</div>
+        <h2>Secure &amp; Cost-Controlled AI Agent Runtime.</h2>
         <p>Inspect how we implement approval-gated FinOps, EKS CNI network isolation, multi-signal loop controls, and MCP authentication.</p>
       </div>
 
